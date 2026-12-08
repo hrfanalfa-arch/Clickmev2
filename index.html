@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>fotokita — Web Photobox ✌️</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div class="min-h-screen bg-gray-900 text-white overflow-hidden font-sans" id="root">
+      <!-- ===== COVER ===== -->
+      <div id="cover" class="fixed inset-0 flex items-center justify-center pointer-events-none hidden">
+        <div class="text-center">
+          <div class="w-16 h-16 rounded-full bg-purple-600 flex items-center justify-center mx-auto mb-4">
+            <span class="text-white text-xl font-bold">✌️</span>
+          </div>
+          <h1 class="text-3xl md:text-4xl font-bold tracking-tight">fotokita</h1>
+          <p class="mt-2 text-gray-300">Web Photobox ✌️</p>
+          <p class="mt-4 text-sm text-gray-400">4-shot strip · Auto peace shutter · Cute frames</p>
+        </div>
+      </div>
+
+      <!-- ===== CAMERA VIEW ===== -->
+      <div id="cameraView" class="fixed inset-0 hidden pointer-events-none">
+        <video id="video" autoplay playsinline class="w-full h-full object-cover"></video>
+        <canvas id="canvas" class="absolute inset-0 hidden"></canvas>
+        <div id="peaceHint" class="absolute inset-0 flex items-center justify-center text-white/60 text-lg font-medium pointer-events-auto">
+          <span>Angkat 2 jari (peace) untuk jepret</span>
+        </div>
+      </div>
+
+      <!-- ===== CONTROLS ===== -->
+      <div id="controls" class="fixed bottom-6 left-1/2 -translate-x-1/2 flex gap-3 pointer-events-auto">
+        <button id="toggleBtn" class="px-6 py-3 rounded-xl bg-indigo-600 text-white font-medium hover:bg-indigo-500 transition-shadow">
+          <span id="liveText">Mulai Sesi</span>
+        </button>
+        <button id="retakeBtn" class="px-6 py-3 rounded-xl bg-red-600 text-white font-medium hover:bg-red-500 transition-shadow hidden">Retake</button>
+      </div>
+
+      <!-- ===== FLASH BUTTON ===== -->
+      <button id="flashBtn" class="fixed top-6 right-6 rounded-full bg-white/20 backdrop-blur-sm p-2 hover:bg-white/30 transition-colors" aria-label="Flash">
+        <svg id="flashIcon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5" />
+          <line x1="12" y1="1" x2="12" y2="3" />
+          <line x1="12" y1="21" x2="12" y2="23" />
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+        </svg>
+      </button>
+
+      <!-- ===== SHOT INDICATORS ===== -->
+      <div id="shotsIndicator" class="fixed top-6 left-1/2 -translate-x-1/2 flex gap-2 pointer-events-none">
+        <!-- diisi secara dinamis -->
+      </div>
+
+      <!-- ===== REVIEW / DONE SCREEN ===== -->
+      <div id="reviewScreen" class="fixed inset-0 bg-gray-900/80 backdrop-blur-sm flex flex-col items-center justify-center pointer-events-none hidden">
+        <div class="text-center">
+          <img id="strippedCanvas" src="" alt="strip" class="max-w-md mb-6" />
+          <div id="filterOptions" class="grid grid-cols-3 gap-2 mb-6 max-w-md">
+            <!-- diisi -->
+          </div>
+          <button id="saveBtn" class="px-8 py-3 rounded-xl bg-green-600 text-white font-medium hover:bg-green-500 transition-shadow">
+            Simpan
+          </button>
+          <button id="doneBtn" class="mt-4 px-6 py-3 rounded-xl bg-gray-700 text-white font-medium hover:bg-gray-600 transition-shadow">Selesai</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
